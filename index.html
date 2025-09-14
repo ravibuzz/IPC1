@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Cirurgia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* bg-gray-900 */
+        }
+        .option:not(.disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 255, 255, 0.2);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .accordion-button svg {
+            transition: transform 0.3s ease-in-out;
+        }
+        .accordion-button.open svg {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <div class="container mx-auto max-w-4xl p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold text-cyan-400 mb-2">Quiz Interativo de Cirurgia</h1>
+            <p class="text-md text-gray-400">Teste seus conhecimentos com questões de nível superior.</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-4">
+            <!-- Quiz content will be injected here by JavaScript -->
+        </main>
+
+        <footer class="text-center mt-12 text-gray-500 text-sm">
+            <p>&copy; 2024 - Gerado para Fins Educacionais</p>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            // Bloco 1
+            {
+                title: "Bloco 1: Estrutura e Funcionamento do Centro Cirúrgico (CC)",
+                questions: [
+                    {
+                        question: "1. Um hospital está planejando a construção de um novo Centro Cirúrgico (CC) e a equipe de arquitetura precisa definir sua localização e estrutura. Considerando as normas de circulação e funcionalidade, qual das seguintes diretrizes é a mais adequada segundo o material de referência?",
+                        options: [
+                            { text: "A) O CC deve ser localizado próximo à entrada principal do hospital para facilitar o acesso de visitantes e da equipe, compartilhando a circulação geral.", isCorrect: false, commentary: "Incorreto. O material enfatiza que o CC deve ter uma área independente da circulação geral para minimizar riscos de contaminação." },
+                            { text: "B) A localização do CC deve ser centralizada, porém ocupando uma área com circulação independente, garantindo acesso facilitado a partir de unidades críticas como UTI e Pronto Socorro, bem como das unidades de internação.", isCorrect: true, commentary: "Correto. Esta opção contempla as duas exigências principais: circulação independente e acesso fácil e livre a partir das unidades críticas e de internação, conforme descrito no material." },
+                            { text: "C) O acesso ao CC deve ser restrito e direto apenas pela Unidade de Terapia Intensiva (UTI), para minimizar o risco de contaminação, com a Central de Material e Esterilização (CME) localizada em outro andar.", isCorrect: false, commentary: "Incorreto. O acesso deve ser facilitado a partir de múltiplas unidades (UTI, PS, Internação), não apenas da UTI. A CME faz parte do conjunto do CC." },
+                            { text: "D) Para otimizar o espaço, a Sala de Recuperação Pós-anestésica (SRPA) pode ser integrada à área de conforto da equipe, desde que haja uma divisória, sendo a CME uma unidade terceirizada fora do hospital.", isCorrect: false, commentary: "Incorreto. A integração da SRPA com a área de conforto é funcionalmente perigosa e inadequada. A CME e a SRPA são definidas como parte do complexo do Centro Cirúrgico." }
+                        ]
+                    },
+                    {
+                        question: "2. Durante o planejamento de um centro cirúrgico para um hospital com 300 leitos não especializados e 45 leitos cirúrgicos, a gestão precisa determinar o número mínimo de salas de operação (SO) necessárias. Com base na recomendação apresentada, qual seria o cálculo correto?",
+                        options: [
+                            { text: "A) 6 salas, baseando-se na proporção de uma sala para cada 50 leitos não especializados.", isCorrect: false, commentary: "Incorreto. Embora o cálculo de 300/50 = 6 esteja correto, a demanda principal é determinada pelos leitos cirúrgicos, que são mais específicos." },
+                            { text: "B) 3 salas, baseando-se na proporção de uma sala para cada 15 leitos cirúrgicos.", isCorrect: false, commentary: "Incorreto. A resposta está numericamente correta (45/15 = 3), mas a alternativa D oferece a justificativa mais completa, explicando por que essa proporção é a prioritária." },
+                            { text: "C) 9 salas, sendo 6 pela proporção de leitos não especializados e 3 pela proporção de leitos cirúrgicos, somando-se ambas as necessidades.", isCorrect: false, commentary: "Incorreto. As proporções são alternativas ('ou'), não cumulativas. Não se deve somar os resultados dos dois cálculos." },
+                            { text: "D) O cálculo deve priorizar a proporção de leitos cirúrgicos, resultando em 3 salas, pois estes representam a demanda principal.", isCorrect: true, commentary: "Correto. Em planejamento hospitalar, a necessidade de salas cirúrgicas é ditada pela demanda específica, ou seja, o número de leitos cirúrgicos. A proporção é de 1 sala para cada 15 leitos cirúrgicos (45 / 15 = 3)." }
+                        ]
+                    },
+                     {
+                        question: "3. Uma equipe de enfermagem está preparando a sala de operações para uma neurocirurgia. Qual das seguintes configurações de sala e características estruturais seria a mais apropriada para este procedimento de alta complexidade?",
+                        options: [
+                            { text: "A) Uma sala de porte pequeno, com piso poroso para melhor acústica e portas de largura padrão, já que o foco é a esterilidade e não o tamanho dos equipamentos.", isCorrect: false, commentary: "Incorreto. Neurocirurgias são de alta complexidade e exigem salas grandes. O piso deve ser liso e impermeável, não poroso." },
+                            { text: "B) Uma sala de porte médio, com iluminação natural predominante para reduzir a fadiga ocular e paredes com superfícies refletoras de luz para ampliar o ambiente.", isCorrect: false, commentary: "Incorreto. Salas de cirurgia necessitam de iluminação artificial controlada, e as superfícies não devem ser refletoras para evitar brilho e ofuscamento." },
+                            { text: "C) Uma sala de porte grande, com piso e paredes de superfície lisa, impermeável e não refletora de luz, além de portas largas para a passagem de equipamentos específicos.", isCorrect: true, commentary: "Correto. O material especifica que neurocirurgias requerem salas grandes e descreve essas características estruturais (superfícies lisas, não refletoras, portas largas) como ideais." },
+                            { text: "D) Qualquer sala de operação pode ser adaptada, desde que contenha um sistema de tubulação de gás e tomadas com voltagem única padronizada para evitar acidentes.", isCorrect: false, commentary: "Incorreto. O porte da sala é crucial e não é adaptável. O texto menciona a necessidade de dois tipos de voltagem, não uma voltagem única." }
+                        ]
+                    },
+                    {
+                        question: "4. Após uma colecistectomia, um paciente é encaminhado para a unidade responsável por seus cuidados imediatos. Qual alternativa descreve corretamente a responsabilidade sobre este paciente e o local primário para sua recuperação?",
+                        options: [
+                            { text: "A) O paciente fica sob responsabilidade do cirurgião principal na Sala de Operação (SO) até que recobre a consciência, sendo então encaminhado diretamente para a unidade de internação.", isCorrect: false, commentary: "Incorreto. Após a cirurgia, a responsabilidade primária passa a ser do anestesista na SRPA." },
+                            { text: "B) O paciente é encaminhado para a Central de Material e Esterilização (CME) para um procedimento de limpeza inicial, sob os cuidados da equipe de enfermagem.", isCorrect: false, commentary: "Incorreto. A CME é a área de processamento de materiais, não de recuperação de pacientes." },
+                            { text: "C) O paciente é transferido para a Sala de Recuperação Pós-anestésica (SRPA), onde a responsabilidade primária é do anestesista, com cuidados da equipe de enfermagem e médica.", isCorrect: true, commentary: "Correto. O texto define a SRPA como o destino do paciente após a cirurgia, especificando que ele fica sob responsabilidade do anestesista." },
+                            { text: "D) Em qualquer cirurgia de média complexidade, o paciente deve ser levado à UTI, que funciona como a única área de recuperação, e a responsabilidade é compartilhada entre o cirurgião e o intensivista.", isCorrect: false, commentary: "Incorreto. A UTI é uma extensão da SRPA para casos de alta complexidade ou falta de leitos, não o destino padrão para todas as cirurgias de média complexidade." }
+                        ]
+                    },
+                    {
+                        question: "5. A organização dos recursos humanos dentro da sala cirúrgica é fundamental para a ergonomia e eficiência do procedimento. Para uma cirurgia que aborda uma estrutura infracólica, qual seria o posicionamento mais anatômico e funcional para o cirurgião principal e o instrumentador?",
+                        options: [
+                            { text: "A) O cirurgião principal se posiciona à direita do paciente, enquanto o instrumentador fica à sua frente, ao lado do cirurgião auxiliar.", isCorrect: false, commentary: "Incorreto. O posicionamento à direita do paciente é recomendado para cirurgias em estruturas supracólicas." },
+                            { text: "B) O cirurgião principal se posiciona à esquerda do paciente, e o instrumentador se localiza ao lado do cirurgião auxiliar, que por sua vez está de frente para o cirurgião principal.", isCorrect: true, commentary: "Correto. O material especifica que para cirurgias infracólicas o cirurgião fica à esquerda do paciente. A disposição da equipe (cirurgião de frente para o auxiliar, que fica ao lado do instrumentador) também está correta." },
+                            { text: "C) O instrumentador se posiciona sempre à direita do cirurgião principal, independentemente do tipo de cirurgia, para padronizar a entrega de materiais.", isCorrect: false, commentary: "Incorreto. O posicionamento da equipe varia conforme a anatomia e o procedimento, não é fixo." },
+                            { text: "D) Para cirurgias infracólicas, o cirurgião principal e o auxiliar trocam de posição, com o auxiliar realizando os tempos principais, enquanto o instrumentador fica aos pés do paciente.", isCorrect: false, commentary: "Incorreto. Não há menção a essa troca de papéis ou posicionamento do instrumentador no material." }
+                        ]
+                    }
+                ]
+            },
+            // Bloco 2
+            {
+                title: "Bloco 2: Terminologia Cirúrgica",
+                questions: [
+                    {
+                        question: "1. Um paciente de 65 anos é diagnosticado com um tumor no cólon e necessita de um procedimento cirúrgico. O cirurgião explica que será realizada a remoção de parte do intestino grosso com a criação de uma nova abertura na parede abdominal. Qual combinação de termos descreve mais precisamente os procedimentos?",
+                        options: [
+                            { text: "A) Enterectomia e Colopexia.", isCorrect: false, commentary: "Incorreto. 'Entero-' refere-se ao intestino delgado e '-pexia' refere-se à fixação, não à remoção ou criação de abertura." },
+                            { text: "B) Colectomia e Colostomia.", isCorrect: true, commentary: "Correto. Colectomia (colo + ectomia) é a remoção do cólon. Colostomia (colo + stomia) é a criação de uma abertura (estoma) no cólon." },
+                            { text: "C) Colporrafia e Enteroscopia.", isCorrect: false, commentary: "Incorreto. 'Colpo-' refere-se à vagina e '-scopia' à visualização interna, termos não relacionados ao procedimento descrito." },
+                            { text: "D) Cistectomia e Adenopexia.", isCorrect: false, commentary: "Incorreto. 'Cisto-' refere-se à bexiga e 'adeno-' a glândulas, ambos incorretos para o caso." }
+                        ]
+                    },
+                    {
+                        question: "2. Durante a descrição de um procedimento para fixação de um rim deslocado, um estudante de medicina utiliza o termo 'Nefroplastia'. Um preceptor o corrige, indicando o termo mais apropriado. Qual seria o sufixo correto e sua justificativa?",
+                        options: [
+                            { text: "A) -rafia, pois se trata de uma sutura para reparar o rim, como em uma herniorrafia.", isCorrect: false, commentary: "Incorreto. -rafia significa sutura de uma lesão, não a fixação de um órgão em sua posição anatômica." },
+                            { text: "B) -ectomia, pois parte do tecido renal será removido para permitir a fixação.", isCorrect: false, commentary: "Incorreto. -ectomia significa remoção, o que não é o objetivo do procedimento." },
+                            { text: "C) -pexia, que significa a fixação cirúrgica de um órgão em sua posição correta.", isCorrect: true, commentary: "Correto. O sufixo -pexia é usado especificamente para descrever a fixação de um órgão. O termo correto é nefropexia." },
+                            { text: "D) -scopia, pois o procedimento é primariamente visual para confirmar o deslocamento antes de fixar.", isCorrect: false, commentary: "Incorreto. -scopia refere-se à visualização, não ao ato de fixar o órgão." }
+                        ]
+                    },
+                    {
+                        question: "3. Uma paciente será submetida a um procedimento que envolve a remoção cirúrgica do útero e de ambos os ovários. Utilizando a terminologia técnica apresentada no documento, qual é a denominação correta para essa cirurgia combinada?",
+                        options: [
+                            { text: "A) Histeropexia e Ooforoplastia.", isCorrect: false, commentary: "Incorreto. -pexia significa fixação e -plastia significa reparo/reconstrução. Os procedimentos são de remoção." },
+                            { text: "B) Colporrafia e Salpingectomia.", isCorrect: false, commentary: "Incorreto. Colporrafia é sutura da vagina e salpingectomia é remoção das trompas, não do útero e ovários." },
+                            { text: "C) Metroplastia e Oofororrafia.", isCorrect: false, commentary: "Incorreto. Metroplastia é reparo do útero e Oofororrafia é sutura do ovário." },
+                            { text: "D) Histerectomia e Ooforectomia.", isCorrect: true, commentary: "Correto. Histerectomia (histero + ectomia) é a remoção do útero. Ooforectomia (oóforo + ectomia) é a remoção dos ovários." }
+                        ]
+                    },
+                    {
+                        question: "4. Um relatório cirúrgico descreve o seguinte: 'Foi realizada a visualização do interior da bexiga com um aparelho de vídeo, seguida pela sutura de uma laceração na parede vaginal'. Qual das seguintes opções traduz corretamente os procedimentos para a terminologia cirúrgica?",
+                        options: [
+                            { text: "A) Cistoscopia e Colporrafia.", isCorrect: true, commentary: "Correto. Cistoscopia (cisto + scopia) é a visualização da bexiga. Colporrafia (colpo + rafia) é a sutura da vagina." },
+                            { text: "B) Cistectomia e Colopexia.", isCorrect: false, commentary: "Incorreto. -ectomia é remoção e -pexia é fixação." },
+                            { text: "C) Colecistoscopia e Colostomia.", isCorrect: false, commentary: "Incorreto. 'Cole-' refere-se à vesícula biliar e Colostomia à criação de um estoma no cólon." },
+                            { text: "D) Ureteroscopia e Histerorrafia.", isCorrect: false, commentary: "Incorreto. Refere-se à visualização do ureter e sutura do útero." }
+                        ]
+                    },
+                    {
+                        question: "5. Ao revisar termos cirúrgicos, um grupo de estudantes debate a diferença entre '-plastia' e '-rafia'. Qual exemplo ilustra a distinção mais precisa entre os dois sufixos, conforme o material?",
+                        options: [
+                            { text: "A) '-plastia' refere-se a uma abertura (estoma), enquanto '-rafia' refere-se à remoção.", isCorrect: false, commentary: "Incorreto. Abertura é -(s)tomia e remoção é -ectomia." },
+                            { text: "B) '-plastia' é a reconstrução de uma estrutura, como na rinoplastia, enquanto '-rafia' é a sutura ou reparo por pontos, como na herniorrafia.", isCorrect: true, commentary: "Correto. Esta alternativa define com precisão e exemplifica corretamente os dois sufixos, conforme apresentado no material." },
+                            { text: "C) Ambos os termos significam reparo, mas '-plastia' é usado para órgãos internos e '-rafia' para estruturas externas.", isCorrect: false, commentary: "Incorreto. A distinção não se baseia na localização (interna vs. externa), mas no tipo de procedimento (reconstrução vs. sutura)." },
+                            { text: "D) '-plastia' envolve a fixação de um órgão, enquanto '-rafia' envolve a visualização interna.", isCorrect: false, commentary: "Incorreto. Fixação é -pexia e visualização é -scopia." }
+                        ]
+                    }
+                ]
+            },
+            // Add other blocks here in the same format
+            {
+                title: "Bloco 3: Paramentação Cirúrgica e Conceitos de Esterilidade",
+                questions: [
+                    {
+                        question: "1. Um cirurgião acaba de realizar a lavagem e secagem das mãos e antebraços. Qual dos seguintes atos comprometeria a técnica asséptica e exigiria a repetição do processo antes de calçar o avental e as luvas?",
+                        options: [
+                            { text: "A) Manter as mãos na altura do tronco, ligeiramente afastadas do corpo, enquanto aguarda o avental.", isCorrect: false, commentary: "Incorreto. Esta é a posição correta para manter a esterilidade das mãos e antebraços após a lavagem." },
+                            { text: "B) Tocar acidentalmente com a ponta dos dedos na parte externa do invólucro do avental estéril antes de pegá-lo.", isCorrect: false, commentary: "Incorreto. A parte externa do invólucro é considerada não estéril. Tocar nela não contamina as mãos recém-lavadas, desde que a parte interna estéril não seja tocada." },
+                            { text: "C) Abaixar as mãos abaixo da linha da cintura para pegar o avental que caiu no chão.", isCorrect: true, commentary: "Correto. O texto é explícito: 'Mãos devem ser mantidas sempre na altura do tronco, nunca abaixo da cintura'. A área abaixo da cintura é considerada contaminada, e este ato quebraria a assepsia." },
+                            { text: "D) Usar a primeira dobra da compressa estéril para secar as mãos, seguindo um sentido único, antes de secar o antebraço.", isCorrect: false, commentary: "Incorreto. Este é um passo correto da técnica de secagem das mãos." }
+                        ]
+                    },
+                    {
+                        question: "2. Durante o processo de calçar as luvas cirúrgicas pela técnica fechada, o profissional já está com o avental estéril. Qual passo descrito abaixo é INADEQUADO e representa um risco de contaminação?",
+                        options: [
+                            { text: "A) Desdobrar o invólucro das luvas e repousá-las sobre o antebraço não dominante, mantendo as mãos dentro dos punhos do avental.", isCorrect: false, commentary: "Incorreto. Este é um passo correto da técnica fechada, mantendo a mão protegida pelo punho do avental." },
+                            { text: "B) Utilizar a mão dominante, ainda coberta pelo punho do avental, para manipular e posicionar a primeira luva sobre a mão não dominante.", isCorrect: false, commentary: "Incorreto. Este é o movimento padrão na técnica fechada, onde a mão coberta manipula a luva." },
+                            { text: "C) Após calçar a primeira luva, expor os dedos da mão não dominante (agora enluvada) para ajudar a abrir e calçar a segunda luva na mão dominante.", isCorrect: true, commentary: "Correto. Este é o passo INADEQUADO. Na técnica fechada, a mão deve permanecer dentro do punho do avental até que a luva a cubra. Expor os dedos da mão enluvada para manipular a segunda luva aumenta o risco de contaminação da pele da outra mão ou do punho do avental." },
+                            { text: "D) Deixar que a face interna da luva, que é considerada contaminada, entre em contato direto com a pele da mão durante o processo de calçamento.", isCorrect: false, commentary: "Incorreto. A face interna da luva (não estéril) DEVE tocar a pele (não estéril). Isso é uma parte normal do processo, não um erro técnico." }
+                        ]
+                    },
+                     {
+                        question: "3. Um estudante de medicina observa o processo de secagem das mãos realizado por um residente. O residente pega a compressa estéril, usa uma face para secar a mão esquerda com movimentos em sentido único, desdobra a compressa e, com uma parte ainda não utilizada, seca o antebraço esquerdo. Em seguida, ele vira a mesma compressa e utiliza o lado oposto, já úmido do contato anterior, para secar a mão e o antebraço direitos. Qual princípio da secagem foi violado?",
+                        options: [
+                            { text: "A) A compressa deve ter uma dupla dobra.", isCorrect: false, commentary: "Incorreto. Embora a compressa geralmente tenha dupla dobra, o erro principal não foi esse, mas sim como ela foi utilizada." },
+                            { text: "B) As mãos devem ser mantidas na altura do tronco após a secagem.", isCorrect: false, commentary: "Incorreto. Este princípio não se refere ao ato da secagem em si, mas à postura após o procedimento." },
+                            { text: "C) A compressa nunca deve passar duas vezes pelo mesmo local e uma área utilizada não deve ser usada em outro membro.", isCorrect: true, commentary: "Correto. O texto afirma: 'Compressa nunca passa duas vezes pelo mesmo local'. Ao usar uma área já úmida (do primeiro membro) para secar o segundo, o residente violou o princípio de usar superfícies distintas e secas para cada área, arriscando a recontaminação." },
+                            { text: "D) A primeira dobra da compressa é sempre para as mãos.", isCorrect: false, commentary: "Incorreto. Este princípio parece ter sido seguido corretamente para a primeira mão, não sendo o erro principal." }
+                        ]
+                    },
+                    {
+                        question: "4. O fechamento do avental cirúrgico é um passo crítico da paramentação. O cirurgião o veste e um auxiliar amarra as tiras posteriores. O cirurgião então destaca a tira da cintura que está presa a um cartão e a entrega ao auxiliar, que a contorna por trás do cirurgião, que então pega a tira (sem tocar no auxiliar) e a amarra na frente. O que a 'dobra de segurança' mencionada no texto, que deve ser fechada, representa nesse contexto?",
+                        options: [
+                            { text: "A) A dobra do invólucro de proteção do avental, que deve ser fechada após a retirada do mesmo.", isCorrect: false, commentary: "Incorreto. A dobra de segurança refere-se ao próprio avental, não ao seu invólucro." },
+                            { text: "B) A dobra do punho do avental, que deve ser ajustada para dentro da luva.", isCorrect: false, commentary: "Incorreto. O punho do avental é uma parte importante, mas não é a 'dobra de segurança' que fecha o corpo." },
+                            { text: "C) A dobra frontal do avental que se sobrepõe para garantir a esterilidade da parte da frente e lateral do tronco.", isCorrect: true, commentary: "Correto. O avental cirúrgico possui uma sobreposição frontal que é amarrada para garantir uma barreira estéril completa. Esta é a 'dobra de segurança' que impede a contaminação da frente do corpo." },
+                            { text: "D) Uma dobra especial na máscara cirúrgica para garantir a vedação, que é ajustada após o avental.", isCorrect: false, commentary: "Incorreto. A dobra de segurança mencionada está associada ao avental, não à máscara." }
+                        ]
+                    },
+                    {
+                        question: "5. Um profissional está calçando as luvas e, ao introduzir a mão dominante, o polegar fica preso na dobra interna do punho. Qual é a atitude correta a ser tomada para minimizar o risco de contaminação, baseando-se nos cuidados mencionados?",
+                        options: [
+                            { text: "A) Retirar completamente a mão, descartar o par de luvas e solicitar um novo, pois qualquer dificuldade indica contaminação.", isCorrect: false, commentary: "Incorreto. Descartar as luvas é uma medida drástica e nem sempre necessária. Há uma técnica para corrigir o problema." },
+                            { text: "B) Usar a mão não dominante (ainda sem luva) para ajustar o polegar, tomando cuidado para tocar apenas na face interna da luva.", isCorrect: false, commentary: "Incorreto. Usar a mão nua para ajustar a luva representa um alto risco de contaminar a face externa estéril da luva." },
+                            { text: "C) Prosseguir calçando a luva da mão não dominante e, somente após ambas as mãos estarem parcialmente enluvadas, usar a mão não dominante (já estéril na sua face externa) para ajustar o polegar da mão dominante.", isCorrect: true, commentary: "Correto. O texto enfatiza a importância da técnica e da calma. A maneira correta é usar uma superfície estéril (a face externa da outra luva) para manipular outra superfície estéril (a face externa da primeira luva), ajustando o polegar sem risco de contaminação." },
+                            { text: "D) Ignorar o problema, pois o polegar se ajustará naturalmente durante a cirurgia, e o texto adverte para não ter pressa e 'pôr tudo a perder'.", isCorrect: false, commentary: "Incorreto. Ignorar um problema de ajuste pode comprometer o conforto e a destreza, além de aumentar o risco de perfuração da luva. O ajuste deve ser corrigido." }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "Bloco 4: Controle Microbiano: Conceitos e Aplicações",
+                questions: [
+                    {
+                        question: "1. Um hospital adquiriu um novo lote de cateteres termossensíveis que não podem ser submetidos a autoclaves. A equipe da CME precisa escolher o método de reprocessamento que garanta a destruição de todas as formas de vida microbiana, incluindo esporos. Qual é o método mais apropriado e o agente correspondente, segundo o documento?",
+                        options: [
+                            { text: "A) Desinfecção de alto nível, utilizando glutaraldeído, pois é eficaz para artigos termossensíveis.", isCorrect: false, commentary: "Incorreto. A desinfecção de alto nível, embora potente, não garante a eliminação de TODOS os esporos. O processo necessário é a esterilização." },
+                            { text: "B) Esterilização por meios físicos, utilizando radiação ultravioleta, por seu baixo custo e boa penetrabilidade.", isCorrect: false, commentary: "Incorreto. O texto afirma que a radiação UV possui baixa eficiência e não é recomendada pelo Ministério da Saúde." },
+                            { text: "C) Esterilização por meios físico-químicos, utilizando óxido de etileno, que é indicado para materiais que não toleram altas temperaturas.", isCorrect: true, commentary: "Correto. A esterilização é o método que destrói todas as formas de vida. O óxido de etileno (ETO) é um agente físico-químico especificamente indicado para materiais termossensíveis." },
+                            { text: "D) Limpeza rigorosa seguida de desinfecção de médio nível com álcool a 70%, pois elimina o bacilo da tuberculose e a maioria dos vírus.", isCorrect: false, commentary: "Incorreto. A desinfecção de médio nível não elimina esporos, portanto não atinge o nível de esterilização necessário para um artigo crítico como um cateter." }
+                        ]
+                    },
+                    {
+                        question: "2. Durante uma cirurgia, a equipe percebe que um dos instrumentos caiu no chão. Antes de ser esterilizado novamente, ele precisa passar por um processo inicial. Qual é o primeiro passo obrigatório e qual sua finalidade principal?",
+                        options: [
+                            { text: "A) Desinfecção, para eliminar a maioria dos microrganismos e reduzir o risco para o manipulador.", isCorrect: false, commentary: "Incorreto. A desinfecção é um passo posterior. O processo inicial obrigatório é outro." },
+                            { text: "B) Esterilização química com formaldeído, pois o instrumento teve contato com o chão.", isCorrect: false, commentary: "Incorreto. A esterilização não pode ser realizada de forma eficaz sem o passo prévio de limpeza." },
+                            { text: "C) Limpeza, que consiste na remoção de matéria orgânica residual com água e sabão ou produtos enzimáticos, sendo um pré-requisito para a desinfecção ou esterilização.", isCorrect: true, commentary: "Correto. O documento é claro ao afirmar que a limpeza é o 'processo inicial que deve ser realizado antes da desinfecção ou esterilização' para remover matéria orgânica." },
+                            { text: "D) Degermação, para diminuir o número de microrganismos patogênicos e não patogênicos da superfície do instrumento.", isCorrect: false, commentary: "Incorreto. O termo degermação se aplica à pele (tecidos vivos), não a objetos inanimados como instrumentos." }
+                        ]
+                    },
+                    {
+                        question: "3. Um enfermeiro precisa realizar a antissepsia do campo operatório de um paciente. Ele tem à disposição duas soluções: PVPI e Clorexidina. O paciente não tem histórico de alergias. Considerando a eficácia e o efeito residual, por que a Clorexidina poderia ser considerada superior ao PVPI neste caso?",
+                        options: [
+                            { text: "A) A Clorexidina possui um espectro de ação mais amplo e não tem sua atividade reduzida na presença de matéria orgânica.", isCorrect: false, commentary: "Incorreto. A principal vantagem citada não é o espectro, mas o efeito residual. A atividade reduzida na presença de matéria orgânica é uma desvantagem do PVPI, não uma vantagem da Clorexidina." },
+                            { text: "B) O PVPI possui um efeito residual significativamente mais longo, de 6 a 8 horas, enquanto a Clorexidina age por apenas 1 hora.", isCorrect: false, commentary: "Incorreto. Esta afirmação inverte os fatos. A Clorexidina tem o efeito residual mais longo." },
+                            { text: "C) A Clorexidina tem como vantagens a ação rápida e um efeito residual prolongado, superior ao do PVPI, que é de 2 a 4 horas.", isCorrect: true, commentary: "Correto. O material destaca exatamente esta vantagem: a Clorexidina possui um efeito residual prolongado, o que é crucial para prevenir infecções durante procedimentos longos." },
+                            { text: "D) O álcool etílico a 70% é, na verdade, o antisséptico ideal, e tanto o PVPI quanto a Clorexidina são considerados apenas desinfetantes de médio nível.", isCorrect: false, commentary: "Incorreto. PVPI e Clorexidina são classificados como antissépticos para uso em tecidos vivos, não como desinfetantes de médio nível (que são para superfícies inanimadas)." }
+                        ]
+                    },
+                    {
+                        question: "4. O monitoramento do processo de esterilização por autoclave em um hospital é realizado por meio de indicadores químicos e biológicos. Qual das seguintes afirmativas descreve a frequência e a função corretas desses indicadores?",
+                        options: [
+                            { text: "A) O indicador biológico, com Bacillus stearothermophilus, deve ser usado diariamente para avaliar tempo e temperatura, enquanto o químico é usado semanalmente.", isCorrect: false, commentary: "Incorreto. A frequência está invertida. O químico é diário, e o biológico é no mínimo semanal." },
+                            { text: "B) O indicador químico deve ser usado em cada pacote para confirmar a presença de vapor, e o indicador biológico, no mínimo semanalmente, para comprovar a eficácia do ciclo na destruição de microrganismos resistentes.", isCorrect: true, commentary: "Correto. O texto especifica o monitoramento químico como diário (para avaliar parâmetros do ciclo) e o biológico como no mínimo semanal, usando microrganismos resistentes para validar a letalidade do processo." },
+                            { text: "C) Ambos os indicadores, químico e biológico, são usados semanalmente e têm a mesma função, que é avaliar a destruição de esporos bacterianos.", isCorrect: false, commentary: "Incorreto. As frequências e funções são diferentes. O químico avalia os parâmetros físicos, enquanto o biológico avalia o resultado microbiológico." },
+                            { text: "D) O indicador químico é usado apenas para manutenção mensal do equipamento, enquanto o biológico é obrigatório em todos os ciclos de esterilização para garantir a segurança do paciente.", isCorrect: false, commentary: "Incorreto. A frequência do indicador químico é diária, não mensal, e o biológico não é obrigatório em todos os ciclos, mas sim no mínimo semanalmente." }
+                        ]
+                    },
+                    {
+                        question: "5. Uma contaminação do sítio cirúrgico ocorreu porque um membro da equipe, portador assintomático de uma bactéria na orofaringe, falou durante o procedimento sem a máscara devidamente ajustada. Como essa via de contaminação é classificada?",
+                        options: [
+                            { text: "A) Intrínseca, pois a fonte da contaminação partiu de um ser humano presente na sala.", isCorrect: false, commentary: "Incorreto. A contaminação intrínseca se origina do próprio paciente (ex: abscesso, pneumonia), não de uma fonte externa." },
+                            { text: "B) Extrínseca por via indireta, tendo o ar como veículo para transmitir o patógeno do profissional (terceiro elemento) para o paciente (receptor).", isCorrect: true, commentary: "Correto. A fonte é externa (extrínseca). A transmissão não foi por toque direto, mas através de um veículo (o ar/gotículas), caracterizando a via indireta, que implica um trajeto tríplice (fonte -> veículo -> receptor)." },
+                            { text: "C) Extrínseca por via direta, pois houve contato imediato entre o portador e o receptor através de gotículas.", isCorrect: false, commentary: "Incorreto. A via direta implica contato físico, como o toque. A transmissão por gotículas no ar é classicamente considerada indireta." },
+                            { text: "D) Intrínseca por via direta, pois a contaminação ocorreu dentro do ambiente estéril do centro cirúrgico.", isCorrect: false, commentary: "Incorreto. A classificação intrínseca/extrínseca refere-se à origem do microrganismo (paciente vs. ambiente/equipe), não ao local onde a contaminação ocorre." }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "Bloco 5: Instrumentais Cirúrgicos e Tempos Cirúrgicos",
+                questions: [
+                    {
+                        question: "1. Durante a diérese para uma laparotomia, o cirurgião precisa dissecar o tecido subcutâneo e a aponeurose. Qual a combinação de tesouras mais apropriada para realizar essas duas etapas, respectivamente, e qual a sua classificação quanto à traumaticidade?",
+                        options: [
+                            { text: "A) Tesoura de Metzenbaum para o subcutâneo e Tesoura de Mayo para a aponeurose; ambas são consideradas atraumáticas se bem utilizadas.", isCorrect: false, commentary: "Incorreto. O texto classifica ambas como traumáticas por natureza (sua função é cortar), embora a Metzenbaum seja menos agressiva." },
+                            { text: "B) Tesoura de Mayo para o subcutâneo e Tesoura de Metzenbaum para a aponeurose; ambas são classificadas como traumáticas.", isCorrect: false, commentary: "Incorreto. O uso das tesouras está invertido. A Mayo é para tecidos robustos e a Metzenbaum para tecidos delicados." },
+                            { text: "C) Tesoura de Metzenbaum para dissecar tecidos delicados (subcutâneo) e Tesoura de Mayo para tecidos mais espessos (aponeurose); ambas são inerentemente traumáticas, mas a Metzenbaum é menos agressiva.", isCorrect: true, commentary: "Correto. Esta opção descreve perfeitamente o uso indicado para cada tesoura e sua classificação de traumaticidade, conforme o material." },
+                            { text: "D) Tesoura de Potts-Smith para ambas as estruturas, por ser um instrumental especial de alta precisão.", isCorrect: false, commentary: "Incorreto. A Potts-Smith é uma tesoura especial (vascular), não o instrumental básico para diérese de planos da parede abdominal." }
+                        ]
+                    },
+                    {
+                        question: "2. No tempo de hemostasia de uma cirurgia vascular, o cirurgião precisa pinçar pequenos vasos sangrantes e, em outro momento, ocluir temporariamente uma artéria de médio calibre sem esmagar seu lúmen. Quais seriam os instrumentos mais indicados para essas duas ações, respectivamente?",
+                        options: [
+                            { text: "A) Pinça de Allis para os pequenos vasos e Pinça de Kocher para a artéria.", isCorrect: false, commentary: "Incorreto. Ambas são pinças traumáticas, inadequadas para a oclusão vascular sem dano." },
+                            { text: "B) Pinça Halsted-Mosquito para os vasos finos e um Clamp vascular de Satinsky para a oclusão atraumática da artéria.", isCorrect: true, commentary: "Correto. O texto indica a Halsted-Mosquito para vasos finos e exemplifica o clamp de Satinsky como um instrumental atraumático projetado para oclusão vascular." },
+                            { text: "C) Pinça de Babcock para os pequenos vasos e Pinça Kelly para a artéria.", isCorrect: false, commentary: "Incorreto. A Babcock é uma pinça de preensão atraumática para vísceras, não para hemostasia. A Kelly, embora hemostática, não é ideal para oclusão atraumática de uma artéria de médio calibre." },
+                            { text: "D) Pinça Kelly para os vasos finos e Afastador de Farabeuf para comprimir a artéria.", isCorrect: false, commentary: "Incorreto. Um afastador não é o instrumento adequado para a oclusão controlada de um vaso." }
+                        ]
+                    },
+                    {
+                        question: "3. Uma cirurgia abdominal requer a preensão de uma alça intestinal para manipulação e, posteriormente, a fixação dos campos cirúrgicos na pele do paciente. Qual o par de pinças adequado para realizar essas duas tarefas, considerando a natureza de cada tecido?",
+                        options: [
+                            { text: "A) Pinça de Allis (traumática) para a alça intestinal e Pinça de Backhaus (atraumática) para a pele.", isCorrect: false, commentary: "Incorreto. A Allis é traumática e danificaria a alça intestinal. A Backhaus é traumática (perfurante), não atraumática." },
+                            { text: "B) Pinça de Babcock (atraumática) para a alça intestinal e Pinça de Backhaus (traumática) para a pele.", isCorrect: true, commentary: "Correto. A Babcock é a pinça atraumática fenestrada ideal para estruturas delicadas como o intestino. A Backhaus é a pinça de campo específica para fixar os campos à pele, sendo traumática por natureza." },
+                            { text: "C) Pinça de Kocher (traumática) para a alça intestinal e Pinça de Allis (traumática) para a pele.", isCorrect: false, commentary: "Incorreto. A Kocher é muito traumática para o intestino. A Allis não é usada para fixar campos." },
+                            { text: "D) Pinça de Collin (atraumática) para a alça intestinal e Pinça Adson sem dente (atraumática) para a pele.", isCorrect: false, commentary: "Incorreto. A pinça Adson não tem a função de fixar campos cirúrgicos na pele." }
+                        ]
+                    },
+                    {
+                        question: "4. Em uma toracotomia, é necessário afastar as costelas para expor o campo operatório, uma manobra que exige força e manutenção da posição. Em um plano mais superficial, o auxiliar precisa afastar os músculos peitorais manualmente. Quais afastadores, respectivamente, seriam o autoestático ideal para as costelas e o manual para os músculos?",
+                        options: [
+                            { text: "A) Afastador de Gosset para as costelas e Afastador de Farabeuf para os músculos.", isCorrect: false, commentary: "Incorreto. O Gosset é um afastador autoestático para o abdome, não para o tórax." },
+                            { text: "B) Afastador de Balfour para as costelas e Afastador de Doyen para os músculos.", isCorrect: false, commentary: "Incorreto. O Balfour também é um afastador abdominal." },
+                            { text: "C) Afastador de Finochietto (torácico) para as costelas e Afastador de Farabeuf (manual) para os músculos.", isCorrect: true, commentary: "Correto. O Finochietto é o afastador autoestático clássico para o tórax, e o Farabeuf é o afastador manual mais comum para planos superficiais." },
+                            { text: "D) Afastador de Farabeuf para as costelas e Afastador de Finochietto para os músculos.", isCorrect: false, commentary: "Incorreto. Os papéis dos instrumentos estão invertidos. Um Farabeuf não conseguiria afastar as costelas, e um Finochietto seria inadequado para afastamento manual de músculos." }
+                        ]
+                    },
+                    {
+                        question: "5. Durante a síntese da parede abdominal, o cirurgião utiliza uma pinça para everter as bordas da pele e outra para manipular o tecido subcutâneo. Qual a escolha correta dos instrumentos auxiliares para essas duas ações, visando um resultado estético e minimamente traumático para as camadas mais profundas?",
+                        options: [
+                            { text: "A) Pinça Adson com dente para a pele e Pinça Adson sem dente para o subcutâneo.", isCorrect: true, commentary: "Correto. O texto indica o uso da pinça com dente para eversão da pele (trauma controlado e útil) e da pinça sem dente para tecidos delicados como o subcutâneo, a fim de reduzir o trauma." },
+                            { text: "B) Pinça Adson sem dente para a pele e Pinça Adson com dente para o subcutâneo.", isCorrect: false, commentary: "Incorreto. O uso está invertido. Usar a pinça com dente no subcutâneo causaria trauma desnecessário." },
+                            { text: "C) Ambas as manobras devem ser feitas com a Pinça Adson com dente para garantir uma boa pega.", isCorrect: false, commentary: "Incorreto. O uso indiscriminado da pinça com dente em planos delicados é uma má técnica." },
+                            { text: "D) Ambas as manobras devem ser feitas com a Pinça Adson sem dente para evitar qualquer trauma tecidual.", isCorrect: false, commentary: "Incorreto. A pinça sem dente pode não fornecer a pega firme necessária para everter a pele adequadamente, sendo o uso da pinça com dente preferível para essa etapa específica." }
+                        ]
+                    }
+                ]
+            },
+            {
+                title: "Bloco 6: Fios, Nós e Suturas",
+                questions: [
+                    {
+                        question: "1. Um paciente de 70 anos, diabético e tabagista, realiza uma cirurgia abdominal. A equipe médica está preocupada com os fatores que podem interferir na cicatrização. Qual dos seguintes fatores é classificado como LOCAL e qual é classificado como SISTÊMICO, respectivamente?",
+                        options: [
+                            { text: "A) Diabetes mellitus (local) e presença de hematoma na ferida (sistêmico).", isCorrect: false, commentary: "Incorreto. As classificações estão invertidas. Diabetes é uma condição sistêmica, enquanto o hematoma é um problema local na ferida." },
+                            { text: "B) Isquemia tecidual na borda da ferida (local) e diabetes mellitus (sistêmico).", isCorrect: true, commentary: "Correto. A isquemia é um fator que afeta diretamente o tecido da ferida (local). O diabetes é uma doença metabólica que afeta todo o organismo (sistêmico)." },
+                            { text: "C) Tabagismo (local) e infecção da ferida operatória (sistêmico).", isCorrect: false, commentary: "Incorreto. As classificações estão invertidas. O tabagismo tem efeitos sistêmicos (ex: vasoconstrição), e a infecção é o fator local mais comum." },
+                            { text: "D) Uso de corticoides (sistêmico) e profundidade da lesão (sistêmico).", isCorrect: false, commentary: "Incorreto. A profundidade da lesão é um fator local, não sistêmico." }
+                        ]
+                    },
+                    {
+                        question: "2. Uma ferida contaminada na perna de um paciente foi deixada aberta para tratamento com curativos seriados. Após 5 dias, com a infecção controlada, o cirurgião decide aproximar as bordas da ferida com sutura. Como essa forma de cicatrização é classificada?",
+                        options: [
+                            { text: "A) Primeira intenção, pois os bordos foram aproximados cirurgicamente.", isCorrect: false, commentary: "Incorreto. A cicatrização por primeira intenção ocorre quando a ferida é fechada imediatamente após o trauma ou incisão." },
+                            { text: "B) Segunda intenção, pois a ferida ficou aberta por um período, cicatrizando espontaneamente.", isCorrect: false, commentary: "Incorreto. Na segunda intenção, a ferida não é fechada cirurgicamente, ela cicatriza 'de baixo para cima' por granulação." },
+                            { text: "C) Terceira intenção (ou estadiada), pois a ferida foi deixada aberta intencionalmente e fechada dias depois, após o controle da infecção.", isCorrect: true, commentary: "Correto. O texto define exatamente este cenário como cicatrização por terceira intenção: a ferida é deixada aberta e depois fechada cirurgicamente." },
+                            { text: "D) Cicatrização por maturação, pois o fechamento ocorreu após a fase inflamatória.", isCorrect: false, commentary: "Incorreto. Maturação é uma das fases da cicatrização, não um tipo de fechamento de ferida." }
+                        ]
+                    },
+                    {
+                        question: "3. Um cirurgião plástico está fechando uma incisão na face e deseja um resultado estético com mínima reação tecidual. Qual fio de sutura seria o mais indicado para a pele, de acordo com as recomendações do documento?",
+                        options: [
+                            { text: "A) Catgut, por ser biológico e de rápida absorção, ideal para áreas delicadas.", isCorrect: false, commentary: "Incorreto. O Catgut é conhecido por causar uma reação tecidual significativa, sendo inadequado para uma sutura estética na pele." },
+                            { text: "B) Fio de seda multifilamentar, por sua maleabilidade e facilidade de manuseio.", isCorrect: false, commentary: "Incorreto. A seda, por ser multifilamentar e de origem biológica, também provoca mais reação tecidual e pode abrigar bactérias." },
+                            { text: "C) Fio de nylon monofilamentar, por ser inabsorvível e promover menor reação tecidual.", isCorrect: true, commentary: "Correto. O texto recomenda especificamente 'fios inabsorvíveis tipo nylon, que promovem menor reação tecidual e propiciam cicatrizes mais estéticas'." },
+                            { text: "D) Ácido poliglicólico (Vicryl®), por ser sintético e absorvível, não necessitando de remoção.", isCorrect: false, commentary: "Incorreto. Fios absorvíveis como o Vicryl são geralmente usados para planos subcutâneos ou mais profundos, não para a pele, onde um fio inabsorvível de baixa reatividade é preferível." }
+                        ]
+                    },
+                    {
+                        question: "4. Ao escolher um fio para uma anastomose vascular, o cirurgião precisa de um material com alta resistência, que não seja absorvido e que cause mínima reação inflamatória para não comprometer a sutura. Qual dos seguintes fios possui essas características?",
+                        options: [
+                            { text: "A) Polipropileno (Prolene®), um fio monofilamentar sintético, inabsorvível e pouco inflamatório.", isCorrect: true, commentary: "Correto. O Prolene® é descrito exatamente com essas propriedades: monofilamentar, inabsorvível, alta resistência e pouco inflamatório, sendo a escolha clássica para cirurgia vascular." },
+                            { text: "B) Algodão, um fio multifilamentar de baixo custo e alta resistência inicial.", isCorrect: false, commentary: "Incorreto. O algodão tem baixa força tênsil e causa reação tecidual, sendo inadequado para anastomoses vasculares." },
+                            { text: "C) Polidioxanona (PDS®), um fio monofilamentar de lenta absorção, mantendo a força por até 6 meses.", isCorrect: false, commentary: "Incorreto. Por ser absorvível, não é a escolha ideal para uma anastomose vascular permanente." },
+                            { text: "D) Seda, um fio multifilamentar conhecido pela baixa força tênsil, mas de fácil manuseio.", isCorrect: false, commentary: "Incorreto. A seda tem baixa força tênsil e provoca reação inflamatória, sendo contraindicada para essa finalidade." }
+                        ]
+                    },
+                    {
+                        question: "5. A remoção dos pontos de uma sutura na pele deve seguir um cronograma que equilibre a prevenção da deiscência e a obtenção de uma cicatriz estética. Considerando uma incisão no dorso do pé e outra na face, qual seria o tempo de retirada recomendado para cada uma, respectivamente?",
+                        options: [
+                            { text: "A) 5 dias para o pé e 10-14 dias para a face.", isCorrect: false, commentary: "Incorreto. Os tempos estão invertidos. Áreas de maior tensão e mobilidade (pé) exigem mais tempo de cicatrização." },
+                            { text: "B) 7-10 dias para ambas as regiões, para padronizar o cuidado.", isCorrect: false, commentary: "Incorreto. O tempo de retirada varia significativamente com a localização anatômica devido à vascularização e tensão na pele." },
+                            { text: "C) 10-14 dias para o pé (região extensora) e 5 dias para a face.", isCorrect: true, commentary: "Correto. O texto especifica que na face (altamente vascularizada e com pouca tensão) a retirada é precoce (5 dias), enquanto em regiões extensoras/pés (maior tensão) o tempo é maior (10-14 dias)." },
+                            { text: "D) 5 dias para ambas, pois a retirada precoce sempre leva a uma cicatriz mais estética.", isCorrect: false, commentary: "Incorreto. A retirada precoce demais em áreas de tensão pode levar à deiscência (abertura) da ferida, que é um resultado muito pior." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        function renderQuiz() {
+            quizData.forEach((block, blockIndex) => {
+                const blockId = `block-${blockIndex}`;
+                
+                // Create Block Accordion
+                const blockElement = document.createElement('div');
+                blockElement.className = 'bg-gray-800 rounded-lg shadow-md';
+                
+                const button = document.createElement('button');
+                button.className = 'accordion-button w-full p-4 text-left font-bold text-cyan-300 flex justify-between items-center';
+                button.innerHTML = `
+                    <span>${block.title}</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                `;
+                
+                const content = document.createElement('div');
+                content.className = 'accordion-content px-4';
+                const innerContent = document.createElement('div');
+                innerContent.className = 'py-4 space-y-6';
+
+                // Render questions
+                block.questions.forEach((q, questionIndex) => {
+                    const questionElement = document.createElement('div');
+                    questionElement.className = 'bg-gray-700/50 p-6 rounded-lg';
+                    questionElement.innerHTML = `<p class="text-lg font-semibold text-gray-100 mb-4">${q.question}</p>`;
+
+                    const optionsContainer = document.createElement('div');
+                    optionsContainer.className = 'options-container space-y-2';
+                    optionsContainer.dataset.blockIndex = blockIndex;
+                    optionsContainer.dataset.questionIndex = questionIndex;
+
+                    q.options.forEach((opt, optionIndex) => {
+                        const optionElement = document.createElement('div');
+                        optionElement.className = 'option bg-gray-700 p-3 rounded-md hover:bg-cyan-600 transition-all duration-200 cursor-pointer';
+                        optionElement.textContent = opt.text;
+                        optionElement.dataset.optionIndex = optionIndex;
+                        optionsContainer.appendChild(optionElement);
+                    });
+
+                    questionElement.appendChild(optionsContainer);
+
+                    const feedbackContainer = document.createElement('div');
+                    feedbackContainer.className = 'feedback-container hidden mt-4 p-4 bg-gray-900/50 rounded-lg border border-gray-600';
+                    questionElement.appendChild(feedbackContainer);
+                    
+                    innerContent.appendChild(questionElement);
+                });
+
+                content.appendChild(innerContent);
+                blockElement.appendChild(button);
+                blockElement.appendChild(content);
+                quizContainer.appendChild(blockElement);
+
+                button.addEventListener('click', () => {
+                    button.classList.toggle('open');
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            });
+        }
+
+        quizContainer.addEventListener('click', function(e) {
+            if (!e.target.classList.contains('option') || e.target.classList.contains('disabled')) {
+                return;
+            }
+
+            const optionElement = e.target;
+            const optionsContainer = optionElement.parentElement;
+            const questionElement = optionsContainer.parentElement;
+
+            const blockIndex = optionsContainer.dataset.blockIndex;
+            const questionIndex = optionsContainer.dataset.questionIndex;
+            const optionIndex = optionElement.dataset.optionIndex;
+
+            const questionData = quizData[blockIndex].questions[questionIndex];
+            const selectedOption = questionData.options[optionIndex];
+
+            // Disable all options for this question
+            const allOptions = optionsContainer.querySelectorAll('.option');
+            allOptions.forEach(opt => {
+                opt.classList.add('disabled', 'cursor-not-allowed', 'opacity-70');
+                opt.classList.remove('hover:bg-cyan-600');
+            });
+            
+            // Style selected option and correct option
+            allOptions.forEach((opt, idx) => {
+                if (questionData.options[idx].isCorrect) {
+                     opt.classList.remove('bg-gray-700');
+                     opt.classList.add('bg-green-700', 'border', 'border-green-500', 'text-white');
+                } else if (idx == optionIndex) {
+                    opt.classList.remove('bg-gray-700');
+                    opt.classList.add('bg-red-700', 'border', 'border-red-500', 'text-white');
+                }
+            });
+
+            // Show feedback
+            const feedbackContainer = questionElement.querySelector('.feedback-container');
+            feedbackContainer.classList.remove('hidden');
+            let feedbackHTML = '<h4 class="font-bold text-gray-300 mb-3">Análise das Alternativas:</h4>';
+
+            const checkIcon = `<svg class="w-5 h-5 text-green-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>`;
+            const xIcon = `<svg class="w-5 h-5 text-red-400 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>`;
+
+            questionData.options.forEach(opt => {
+                feedbackHTML += `
+                    <div class="flex items-start mb-2 text-sm">
+                        ${opt.isCorrect ? checkIcon : xIcon}
+                        <p><span class="font-semibold text-gray-300">${opt.text.substring(0,2)}</span> ${opt.commentary}</p>
+                    </div>
+                `;
+            });
+            feedbackContainer.innerHTML = feedbackHTML;
+        });
+
+        // Initialize the quiz
+        renderQuiz();
+    </script>
+
+</body>
+</html>
